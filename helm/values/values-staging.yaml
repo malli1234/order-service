@@ -1,0 +1,19 @@
+replicaCount: 2
+image:
+  repository: docker.io/malli1234/order-service
+  tag: latest
+  pullPolicy: IfNotPresent
+namespace: staging
+service:
+  type: ClusterIP
+  port: 8080
+ingress:
+  enabled: false
+  host: order-service.staging.example.com
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi

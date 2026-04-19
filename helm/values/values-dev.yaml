@@ -1,0 +1,19 @@
+replicaCount: 1
+image:
+  repository: docker.io/malli1234/order-service
+  tag: latest
+  pullPolicy: IfNotPresent
+namespace: dev
+service:
+  type: ClusterIP
+  port: 8080
+ingress:
+  enabled: false
+  host: order-service.dev.example.com
+resources:
+  limits:
+    cpu: 500m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
